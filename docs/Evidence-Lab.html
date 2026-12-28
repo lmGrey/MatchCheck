@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+q7zIN2VIVnD7YWyWTuqsscjHmJieqprQf2romLuNH0='; base-uri 'none'; form-action 'none'">
+<title>MatchCheck · Evidence lab</title>
+<style>
+:root{color-scheme:light;--ink:#102f2d;--muted:#4b645f;--line:#cedeD8;--mint:#a7f7d8;--teal:#086151;--soft:#e2f6ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f5;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header>div{width:min(1080px,92%);margin:auto}
+header{background:#102e2c;color:white}
+header>div,.brand,.summary,footer{display:flex;align-items:center;gap:12px}
+header>div,footer{justify-content:space-between;min-height:68px}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px}
+.brand span{color:#b8d5cf;font-weight:400}
+small,.tag,time,.key,dt{font:600 12px/1.4 Consolas,monospace;letter-spacing:.7px}
+.tag,dt,small{text-transform:uppercase}
+.tag{color:var(--mint);letter-spacing:1.4px}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1{font-size:clamp(26px,3.3vw,42px);line-height:1.1;letter-spacing:-1.3px;margin:32px 0 10px}
+.intro{color:var(--muted);font-size:17px;max-width:76ch}
+fieldset{margin:24px 0 0;border:0;padding:0;min-width:0;position:relative}
+legend{padding:0;font-size:15px;font-weight:650;margin:0 0 10px}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:11px 21px;border-radius:9px;background:white;border:1px solid #acbfba;cursor:pointer;font-weight:600;color:#21423d}
+label+input+label{margin-left:5px}
+label:hover{border-color:var(--teal)}
+label:before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%}
+input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+input:checked+label:before{background:radial-gradient(circle,currentColor 0 37%,transparent 40%)}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #2273c8;outline-offset:4px}
+#separate:checked~.scene .conflict,#disputed:checked~.scene .distinct{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:18px;margin-top:22px}
+article,aside,details{background:white;border:1px solid var(--line);border-radius:18px;padding:23px 25px;min-width:0}
+.summary{justify-content:space-between}
+h2{font-size:20px;letter-spacing:-.4px}
+small,time,footer{color:var(--muted)}
+ol{list-style:none;padding:9px 0 0}
+li{display:grid;align-items:center;grid-template-columns:50px minmax(0,1fr) auto;gap:7px;min-height:66px;padding:9px 10px;border-top:1px solid #e2eae7}
+li:first-child{border:0}
+li.source{border:1px solid #abcfc2;border-radius:10px;background:#eefaf4}
+li.variable{background:#edf4f2;border:1px dashed #6e9186;border-radius:10px;margin:5px 0}
+#disputed:checked~.scene li.variable,#disputed:checked~.scene li.source{background:#fff5de;border-color:#c28e24}
+li.variable+li{border:0}
+li strong{display:block;font-size:15px;line-height:1.3}
+li p{font-size:14px;line-height:1.4;color:var(--muted)}
+.key{font-size:16px;white-space:nowrap;background:#e1f1ed;color:#074c42;border-radius:7px;padding:5px 10px;text-align:center;min-width:34px}
+.variable .key,.source .key{color:white;background:var(--teal)}
+#disputed:checked~.scene .variable .key,#disputed:checked~.scene .source .key{background:#815508}
+.hint{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+aside{background:#102f2d;color:white;border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+aside small{color:#a9d9cb}
+.flow{display:flex;align-items:center;gap:10px;max-width:340px;margin:16px auto 0}
+.node{border:1px solid #4c8075;border-radius:9px;padding:8px 14px;text-align:center;color:var(--mint);font-weight:650;font-size:16px;background:#193f39}
+.node b{font:700 22px/1.2 Consolas,monospace}
+.rail{flex:1;display:flex;align-items:center;min-width:20px;color:var(--mint);font-size:20px}
+.rail:before{content:"";flex:1;border-top:2px solid}
+.conflict .rail{color:#ffda84}
+.conflict .rail:before,.conflict .rail:after{content:"";flex:1;border-top:2px dashed}
+.conflict .node:first-child{color:#ffda84}
+dl{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #37544e;padding:12px 0}
+dl div+div{border-left:1px solid #37544e;padding-left:20px}
+dt{color:#b7d7d0}
+dd{font-size:31px;font-weight:650;line-height:1.2}
+h3{letter-spacing:-.4px;font-size:23px;color:#ffdd93;margin-top:14px}
+aside p{font-size:15px;color:#d9ebe5;margin-top:5px}
+aside .caption{margin-top:12px;color:#b6e9d7;text-align:center;font-size:14px}
+details{margin-top:16px;padding:15px 22px;border-radius:11px}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+details p{max-width:86ch;margin-top:10px;color:var(--muted)}
+footer{font-size:13px;flex-wrap:wrap;gap:6px;padding:16px 0 20px}
+@media(max-width:850px){
+ .scene{grid-template-columns:1fr}
+ aside{grid-row:1}
+ main,header>div{width:min(620px,92%)}
+ h1{margin-top:24px}
+}
+@media(max-width:565px){
+ header>div{min-height:56px}.brand{font-size:17px;gap:6px}.brand span{display:none}.tag{font-size:10px}
+ label{display:flex;width:100%;justify-content:flex-start;padding:10px 16px}
+ label+input+label{margin:8px 0 0}
+ article,aside{padding:17px 13px}
+ li{grid-template-columns:36px minmax(0,1fr) auto;padding:11px 6px;gap:5px}
+ li strong{font-size:14px}li p{font-size:13px}
+ .summary small{font-size:10px}
+ .key{font-size:14px;min-width:24px;padding:4px 6px}
+ .node{font-size:14px;padding:8px 10px}
+ h2{font-size:18px}dt,time{font-size:11px}
+}
+@media(forced-colors:active){
+ input:checked+label{outline:2px solid Highlight}
+ input:checked+label:before{background:Highlight;forced-color-adjust:none}
+ input:focus-visible+label{outline:4px double CanvasText}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#a7f7d8"/><path d="m8 16 6 6 10-12" stroke="#103532" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>MatchCheck <span>/ Evidence lab</span></div>
+  <span class="tag">Synthetic · No PC scan</span>
+</div></header>
+<main>
+  <h1>Can we link this file to the game?</h1>
+  <p class="intro">A Windows record shows that a process created a thread in a game. Change one identifier to see whether we can still tell which file started that process.</p>
+  <fieldset>
+    <legend>Which ID does the unrelated program claim?</legend>
+    <input type="radio" name="trace" id="separate" checked><label for="separate">C · A separate ID</label>
+    <input type="radio" name="trace" id="disputed"><label for="disputed">B · The same ID</label>
+    <div class="scene">
+      <article>
+        <div class="summary"><h2>Four records</h2><small>In time order</small></div>
+        <ol>
+          <li><time datetime="PT101S">+101s</time><div><strong>Game starts</strong><p>The game gets ID A.</p></div><span class="key">A</span></li>
+          <li class="source"><time datetime="PT102S">+102s</time><div><strong>Selected file starts</strong><p>The file fingerprint matches.</p></div><span class="key">B</span></li>
+          <li class="variable"><time datetime="PT104S">+104s</time><div><strong>Unrelated program starts</strong><p class="distinct">Its ID is unique.</p><p class="conflict">Two starts now claim B.</p></div><span class="key distinct">C</span><span class="key conflict">B</span></li>
+          <li><time datetime="PT110S">+110s</time><div><strong>Thread created in game</strong><p>The record names B as the source.</p></div><span class="key">B → A</span></li>
+        </ol>
+        <p class="hint">Letters stand for process GUIDs. Times are fictional. The dashed row is the only input you change.</p>
+      </article>
+      <aside aria-live="polite" aria-atomic="true">
+        <div><small>Attribution to the selected file</small>
+          <div class="flow distinct" aria-hidden="true"><div class="node">File &nbsp;<b>B</b></div><div class="rail">➜</div><div class="node">Game &nbsp;<b>A</b></div></div>
+          <div class="flow conflict" aria-hidden="true"><div class="node">File &nbsp;<b>?</b></div><div class="rail">×</div><div class="node">Game &nbsp;<b>A</b></div></div>
+          <p class="caption distinct">One start claims B. The link remains.</p>
+          <p class="caption conflict">Two starts claim B. The link is withheld.</p>
+        </div>
+        <div id="separate-result" class="distinct">
+          <dl><div><dt>File starts</dt><dd>1</dd></div><div><dt>Linked threads</dt><dd>1</dd></div></dl>
+          <h3>Review needed</h3>
+          <p>Only the selected file claims B. Its link to the thread is consistent. A permitted utility could do this too. Review the original footage and context.</p>
+        </div>
+        <div id="disputed-result" class="conflict">
+          <dl><div><dt>File starts</dt><dd>0</dd></div><div><dt>Linked threads</dt><dd>0</dd></div></dl>
+          <h3>Incomplete coverage</h3>
+          <p>Two starts claim B, so MatchCheck drops both and the link that depends on them. Zero means no reliable link remains. The gap carries no suspicion.</p>
+        </div>
+      </aside>
+    </div>
+  </fieldset>
+  <details>
+    <summary>Why keep an ID from an unrelated program?</summary>
+    <p>Removing a whole row too early could hide a contradiction. MatchCheck remembers the numeric identifiers just for the query, then drops disputed links. Unrelated file paths and fingerprints stay out of the report.</p>
+    <p>This offline illustration switches between two fixed results. The Rust tests replay each case in all 24 arrival orders and compare the counts and headings here with the engine. This page runs no scripts and reads no files from the PC.</p>
+  </details>
+  <footer><span>Neither result establishes cheating or fair play.</span><span>MatchCheck &nbsp; / &nbsp; Designed by lmGrey</span></footer>
+</main>
+</body>
+</html>

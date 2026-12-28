@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+docs/demo-report.txt -text whitespace=cr-at-eol
+resources/activision-2021.sha256 text eol=lf
+docs/*.svg linguist-documentation
+docs/*.html linguist-documentation

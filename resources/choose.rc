@@ -1,0 +1,16 @@
+// Native, locally rendered private file and folder input.
+// DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_CAPTION | WS_SYSMENU | WS_POPUP
+100 DIALOGEX 0, 0, 350, 205
+STYLE 0x80c808c0
+CAPTION "MatchCheck  |  Private step"
+FONT 10, "Segoe UI", 400, 0, 1
+BEGIN
+ LTEXT "Keep screen sharing off while you choose.", 601, 14, 12, 324, 13
+ LTEXT "", 602, 14, 29, 322, 31
+ LTEXT "Drop one item here, or use Copy as path in Explorer and paste below.", 603, 14, 62, 322, 23
+ EDITTEXT 604, 14, 86, 322, 18, 0x0080 | 0x0020 | 0x00010000
+ CONTROL "Show path privately", 605, "Button", 0x00010003, 14, 111, 318, 14
+ LTEXT "Only local, unsynced locations are supported.", 606, 14, 131, 320, 27
+ PUSHBUTTON "Cancel", 2, 142, 170, 86, 23
+ DEFPUSHBUTTON "Use file", 1, 237, 170, 99, 23
+END

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+<title id="title">MatchCheck</title>
+<desc id="desc">Offline match review for competitive FPS. Designed by lmGrey. A check mark sits inside a mint scope with three status lights.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".2"><stop stop-color="#0b2425"/><stop offset=".7" stop-color="#0c3532"/><stop offset="1" stop-color="#09544b"/></linearGradient>
+ <linearGradient id="tick" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#52ddbe"/><stop offset="1" stop-color="#d4ffd6"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" fill="#aafade" opacity=".2"/></pattern>
+ <clipPath id="frame"><rect width="1280" height="320" rx="24"/></clipPath>
+ <g id="scale"><path d="M0-118V-129" stroke-width="2.5"/><path d="M10-118l.5-5m10 6 1-5m9 7 1.5-5m9 8 1.7-5m8.8 9 2-4.5" stroke-width="1.5"/></g>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="1280" height="320" fill="url(#bg)"/>
+ <path fill="url(#dots)" d="M720 0H1280V320H610Z"/>
+ <path d="M702 0h126L710 320H584zM850 0h15L747 320h-15z" opacity=".028" fill="#b2ffda"/>
+ <g transform="translate(1020 160)">
+  <g fill="none" stroke="#76dbb9" stroke-width="1">
+   <circle r="242" opacity=".18"/><circle r="184" opacity=".22"/><circle r="111" opacity=".65"/><circle r="82" opacity=".34"/>
+   <path d="M-286 0h193M93 0H260M0-160v67m0 186v67" opacity=".5" stroke-dasharray="4 6"/>
+   <g stroke="#aef4d4" opacity=".8">
+    <use href="#scale" transform="rotate(0)"/>
+    <use href="#scale" transform="rotate(30)"/>
+    <use href="#scale" transform="rotate(60)"/>
+    <use href="#scale" transform="rotate(90)"/>
+    <use href="#scale" transform="rotate(120)"/>
+    <use href="#scale" transform="rotate(150)"/>
+    <use href="#scale" transform="rotate(180)"/>
+    <use href="#scale" transform="rotate(210)"/>
+    <use href="#scale" transform="rotate(240)"/>
+    <use href="#scale" transform="rotate(270)"/>
+    <use href="#scale" transform="rotate(300)"/>
+    <use href="#scale" transform="rotate(330)"/>
+   </g>
+   <path d="M-148 0h54M94 0h54M0-148v54M0 94v54" stroke="#baffda" stroke-width="3"/>
+  </g>
+  <circle r="74" fill="#123e37"/>
+  <path d="M-43-2l30 30 58-63" stroke="url(#tick)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill="#aaffd8"><circle cx="-166" cy="-80" r="4"/><circle cx="154" cy="101" r="4"/></g>
+ </g>
+ <g font-family="Segoe UI, Arial, sans-serif">
+  <g transform="translate(66 51)"><circle r="6" fill="#57e3b4"/><circle cx="22" r="6" fill="#ffd475"/><circle cx="44" r="6" fill="#ff897e"/></g>
+  <text x="132" y="58" fill="#a4e9d3" font-size="18" font-weight="600" letter-spacing="3.8">COMPETITIVE FPS</text>
+  <text x="54" y="163" fill="#f0fff8" font-size="104" font-weight="700" letter-spacing="-5">Match<tspan fill="#94ebc6">Check</tspan></text>
+  <text x="61" y="218" fill="#f1fffa" font-size="33" font-weight="400">Offline match review for players and referees</text>
+  <text x="62" y="277" fill="#a4cfc5" font-size="21" letter-spacing=".3">Designed by <tspan font-weight="700" fill="#e3fff3">lmGrey</tspan><tspan dx="14">/</tspan><tspan dx="14">Rust · Windows 11</tspan></text>
+ </g>
+</g>
+</svg>

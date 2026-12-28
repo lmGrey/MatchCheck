@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'sha256-hCaIWZGW/wiLjGQNLKHdsQmoM/J3dzltXWg/y9kevbM='; base-uri 'none'; form-action 'none'">
+<title>MatchCheck · Screen walkthrough</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163831;background:#edf2ef;font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+header,main{width:min(calc(100% - 48px),1200px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0}
+h1{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.7px}
+h1 span{font-weight:400;color:#536b66}
+.tag{font:600 12px/1.3 'Segoe UI',sans-serif;letter-spacing:1px;color:#77531a;background:#fff5d6;padding:7px 12px;border-radius:6px}
+main{position:relative;display:grid;grid-template-columns:minmax(241px,1fr) minmax(0,880px);gap:clamp(15px,2vw,34px);align-items:start;padding-bottom:24px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#4a665f;margin:4px 0 12px}
+nav{display:grid;gap:4px;min-width:0}
+input{position:absolute;top:0;inline-size:1px;block-size:1px;opacity:0}
+label{display:flex;align-items:center;gap:13px;min-height:37px;cursor:pointer;padding:5px 12px;border-radius:8px;font-size:15px;font-weight:600}
+label span{font:14px Consolas,monospace;opacity:.83}
+label:hover{background:#deeae5}
+.note{color:#465f59;font-size:14px;border-top:1px solid #c6d6d0;padding:16px 2px 0;margin-top:8px}
+.note strong{display:block;color:#163831;margin-bottom:6px}
+figure{display:none;margin:0}
+.shot{box-shadow:0 7px 28px #10372a1a,0 0 0 1px #cedad5;overflow:hidden;border-radius:10px;background:#fff}
+img{display:block;max-width:100%;height:auto}
+figcaption{margin:17px 3px 0 3px;color:#3a5850;min-height:66px}
+figcaption strong{color:#113e32;display:block;margin-bottom:3px}
+@media(max-width:860px){
+ header,main{width:calc(100% - 28px)}main{display:flex;flex-direction:column}
+ header{flex-wrap:wrap;padding:12px 0}h1{font-size:20px}
+ nav{grid-template-columns:1fr 1fr;gap:4px;width:100%}label{gap:7px;padding:6px 7px;min-height:38px;font-size:13px;background:#f8faf9}
+ nav h2{display:none}.note{grid-column:1/-1;font-size:13px;margin:5px 0 0;padding:7px 0 0}
+ .note strong{display:inline}figcaption{font-size:15px}
+ img{width:100%}section{width:100%}}
+@media(forced-colors:active){input:focus-visible~nav{outline:1px solid CanvasText}label{border:1px solid ButtonText}}
+#s0:checked~section #p0{display:block}#s0:checked~nav label[for=s0]{background:#0a6355;color:white}#s0:focus-visible~nav label[for=s0]{outline:3px solid #3184df;outline-offset:2px}
+#s1:checked~section #p1{display:block}#s1:checked~nav label[for=s1]{background:#0a6355;color:white}#s1:focus-visible~nav label[for=s1]{outline:3px solid #3184df;outline-offset:2px}
+#s2:checked~section #p2{display:block}#s2:checked~nav label[for=s2]{background:#0a6355;color:white}#s2:focus-visible~nav label[for=s2]{outline:3px solid #3184df;outline-offset:2px}
+#s3:checked~section #p3{display:block}#s3:checked~nav label[for=s3]{background:#0a6355;color:white}#s3:focus-visible~nav label[for=s3]{outline:3px solid #3184df;outline-offset:2px}
+#s4:checked~section #p4{display:block}#s4:checked~nav label[for=s4]{background:#0a6355;color:white}#s4:focus-visible~nav label[for=s4]{outline:3px solid #3184df;outline-offset:2px}
+#s5:checked~section #p5{display:block}#s5:checked~nav label[for=s5]{background:#0a6355;color:white}#s5:focus-visible~nav label[for=s5]{outline:3px solid #3184df;outline-offset:2px}
+#s6:checked~section #p6{display:block}#s6:checked~nav label[for=s6]{background:#0a6355;color:white}#s6:focus-visible~nav label[for=s6]{outline:3px solid #3184df;outline-offset:2px}
+#s7:checked~section #p7{display:block}#s7:checked~nav label[for=s7]{background:#0a6355;color:white}#s7:focus-visible~nav label[for=s7]{outline:3px solid #3184df;outline-offset:2px}
+#s8:checked~section #p8{display:block}#s8:checked~nav label[for=s8]{background:#0a6355;color:white}#s8:focus-visible~nav label[for=s8]{outline:3px solid #3184df;outline-offset:2px}
+#s9:checked~section #p9{display:block}#s9:checked~nav label[for=s9]{background:#0a6355;color:white}#s9:focus-visible~nav label[for=s9]{outline:3px solid #3184df;outline-offset:2px}
+#s10:checked~section #p10{display:block}#s10:checked~nav label[for=s10]{background:#0a6355;color:white}#s10:focus-visible~nav label[for=s10]{outline:3px solid #3184df;outline-offset:2px}
+#s11:checked~section #p11{display:block}#s11:checked~nav label[for=s11]{background:#0a6355;color:white}#s11:focus-visible~nav label[for=s11]{outline:3px solid #3184df;outline-offset:2px}
+#s12:checked~section #p12{display:block}#s12:checked~nav label[for=s12]{background:#0a6355;color:white}#s12:focus-visible~nav label[for=s12]{outline:3px solid #3184df;outline-offset:2px}
+#s13:checked~section #p13{display:block}#s13:checked~nav label[for=s13]{background:#0a6355;color:white}#s13:focus-visible~nav label[for=s13]{outline:3px solid #3184df;outline-offset:2px}
+
+</style>
+<header><h1>MatchCheck <span>/ Screen walkthrough</span></h1><div class="tag">SYNTHETIC DATA &nbsp; · &nbsp; NO PC SCAN</div></header>
+<main>
+<input type="radio" name="view" id="s0" aria-controls="p0" checked>
+<input type="radio" name="view" id="s1" aria-controls="p1" >
+<input type="radio" name="view" id="s2" aria-controls="p2" >
+<input type="radio" name="view" id="s3" aria-controls="p3" >
+<input type="radio" name="view" id="s4" aria-controls="p4" >
+<input type="radio" name="view" id="s5" aria-controls="p5" >
+<input type="radio" name="view" id="s6" aria-controls="p6" >
+<input type="radio" name="view" id="s7" aria-controls="p7" >
+<input type="radio" name="view" id="s8" aria-controls="p8" >
+<input type="radio" name="view" id="s9" aria-controls="p9" >
+<input type="radio" name="view" id="s10" aria-controls="p10" >
+<input type="radio" name="view" id="s11" aria-controls="p11" >
+<input type="radio" name="view" id="s12" aria-controls="p12" >
+<input type="radio" name="view" id="s13" aria-controls="p13" >
+
+<nav aria-label="Sample screens"><h2>Explore the Windows app</h2><label for="s0"><span>01</span>Private self-test</label>
+<label for="s1"><span>02</span>Read the result</label>
+<label for="s2"><span>03</span>Referee checks</label>
+<label for="s3"><span>04</span>Choose a game</label>
+<label for="s4"><span>05</span>Pick match evidence</label>
+<label for="s5"><span>06</span>Green · Setup only</label>
+<label for="s6"><span>07</span>Yellow · Incomplete</label>
+<label for="s7"><span>08</span>Yellow · Review</label>
+<label for="s8"><span>09</span>Red · Security alert</label>
+<label for="s9"><span>10</span>Without Sysmon</label>
+<label for="s10"><span>11</span>Second PC</label>
+<label for="s11"><span>12</span>Compare reports</label>
+<label for="s12"><span>13</span>Two PC results</label>
+<label for="s13"><span>14</span>Without status colors</label>
+
+<p class="note"><strong>Preview only.</strong> Choose a screen or use the arrow keys. The images show fictional data. Buttons inside them are illustrations.</p>
+</nav>
+<section aria-live="polite" aria-label="Test screen"><figure id="p0"><div class="shot"><img alt="Synthetic MatchCheck screen. Private self-test" width="880" height="626" src="self-test.png"></div><figcaption><strong>Private self-test</strong> This is the first screen. On your own PC there is no referee code to enter. The Windows app checks three settings after you agree. This walkthrough uses pictures only.</figcaption></figure>
+<figure id="p1"><div class="shot"><img alt="Synthetic MatchCheck screen. Read the result" width="880" height="626" src="self-result.png"></div><figcaption><strong>Read the result</strong> All three settings were confirmed in this example. The result stays in the app. It says nothing about the rest of the computer or the way a match was played.</figcaption></figure>
+<figure id="p2"><div class="shot"><img alt="Synthetic MatchCheck screen. Referee checks" width="880" height="626" src="setup.png"></div><figcaption><strong>Referee checks</strong> For an authorized review, select Referee checks. Enter the six characters the referee reads aloud. A code connects the result to this call. It is never a sign-in code.</figcaption></figure>
+<figure id="p3"><div class="shot"><img alt="Synthetic MatchCheck screen. Choose a game" width="880" height="626" src="games.png"></div><figcaption><strong>Choose a game</strong> Warzone is the default. Choosing another game clears the session code, scope and consent.</figcaption></figure>
+<figure id="p4"><div class="shot"><img alt="Synthetic MatchCheck screen. Pick match evidence" width="880" height="626" src="match.png"></div><figcaption><strong>Pick match evidence</strong> Set the agreed UTC interval. Select only the existing logs the player consents to check. Missing sources carry no suspicion.</figcaption></figure>
+<figure id="p5"><div class="shot"><img alt="Synthetic MatchCheck screen. Green · Setup only" width="880" height="626" src="green.png"></div><figcaption><strong>Green · Setup only</strong> Only the three Windows settings passed. A green setup result says nothing about play or the contents of the PC.</figcaption></figure>
+<figure id="p6"><div class="shot"><img alt="Synthetic MatchCheck screen. Yellow · Incomplete" width="880" height="626" src="incomplete.png"></div><figcaption><strong>Yellow · Incomplete</strong> The selected sources could not cover the match. Missing history is a gap in evidence and has no weight against the player.</figcaption></figure>
+<figure id="p7"><div class="shot"><img alt="Synthetic MatchCheck screen. Yellow · Review" width="880" height="626" src="review.png"></div><figcaption><strong>Yellow · Review</strong> Here the selected file has a recorded thread link. A separate Defender alert can concern another game. Check allowed utilities and footage.</figcaption></figure>
+<figure id="p8"><div class="shot"><img alt="Synthetic MatchCheck screen. Red · Security alert" width="880" height="626" src="red.png"></div><figcaption><strong>Red · Security alert</strong> This synthetic file matches a historical malware fingerprint. Leave the file closed and seek security support. No color proves cheating.</figcaption></figure>
+<figure id="p9"><div class="shot"><img alt="Synthetic MatchCheck screen. Without Sysmon" width="880" height="626" src="policy-only.png"></div><figcaption><strong>Without Sysmon</strong> Windows recorded an audit for the selected file. This says nothing about use during play. A local policy record cannot establish full coverage.</figcaption></figure>
+<figure id="p10"><div class="shot"><img alt="Synthetic MatchCheck screen. Second PC" width="880" height="626" src="second.png"></div><figcaption><strong>Second PC</strong> With separate permission, run on the other PC with the same time window, game and code. No remote access or network discovery.</figcaption></figure>
+<figure id="p11"><div class="shot"><img alt="Synthetic MatchCheck screen. Compare reports" width="880" height="626" src="compare.png"></div><figcaption><strong>Compare reports</strong> Keep sharing off. Select only a report the owner agreed to share. The original file on the other PC stays there.</figcaption></figure>
+<figure id="p12"><div class="shot"><img alt="Synthetic MatchCheck screen. Two PC results" width="880" height="626" src="paired.png"></div><figcaption><strong>Two PC results</strong> Check both live IDs. A shared Defender category does not establish a common file or a connection between the computers.</figcaption></figure>
+<figure id="p13"><div class="shot"><img alt="Synthetic MatchCheck screen. Without status colors" width="880" height="626" src="system-review.png"></div><figcaption><strong>Without status colors</strong> Distinct symbols and plain language keep the result understandable in grayscale and when Windows supplies its own colors.</figcaption></figure>
+</section>
+</main>
+</html>

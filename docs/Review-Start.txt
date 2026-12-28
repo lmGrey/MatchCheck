@@ -1,0 +1,48 @@
+MATCHCHECK 0.3.0   /   OFFLINE REVIEW KIT
+
+Extract the ZIP, then open any HTML page in a browser. All three
+pages work offline. None scans your PC, opens player files or uploads
+notes. This kit contains no Windows executable.
+
+Want to see why a finding can disappear?
+    Open Evidence-Lab.html. Select "B" to give an unrelated program the
+    same identifier. The evidence can no longer identify which program
+    created the thread. This example uses four fictional Windows records.
+
+Exploring by yourself?
+    Open MatchCheck-Preview.html and choose any sample screen. The images
+    show the Windows app using fictional records. A real Self-test runs
+    separately in the Windows app and needs no game or referee code.
+
+Practicing a referee call?
+    Open Referee.html. Keep this tab private and use aliases only.
+
+    1  Session
+       Check the event rules and deadlines first. For an authorized test,
+       have the tester share only the MatchCheck window. Choose New code
+       and read the six characters aloud. The tester types them into the
+       Windows app. The code links a result to this call. Never share a
+       password or account verification code.
+
+       Read the report ID after the run. If the tester provides a report,
+       compare its reopened ID to the one you saw. A matching ID cannot
+       verify who ran the check or which PC they used.
+
+    2  Footage
+       Choose a concern for review questions. Bookmark visible moments
+       in the original footage. Use the same source ID for copies.
+
+    3  Reviews
+       Take turns privately. Recording the first review locks the match
+       and timeline. Compare both reviews before deciding what to refer.
+
+Two PCs require separate permission. Use the same code, game and exact
+UTC window. Start the checks within 15 minutes of one another. A streaming
+PC, an alert category or a missing log cannot prove cheating.
+
+Reloading clears the worksheet. Print only when permitted. Browsers,
+extensions and print systems may keep copies outside the page.
+
+The separate Windows build is unsigned and for private testing. Do not
+send it to players or bypass security prompts. This independent project
+does not make official Activision or tournament decisions.

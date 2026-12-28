@@ -1,0 +1,62 @@
+MatchCheck 0.3.0 / WZ-02 / DEMO FICTITIOUS DATA ONLY
+Local Windows readings. Unauthenticated. No fair-play certification.
+
+Code  WZ742Q    |    Match review    |    Warzone
+Setup values are local readings. Event eligibility and publisher attestation are separate.
+Call of Duty HQ may include other game modes.
+Run   2026-12-28 20:58:48 to 2026-12-28 20:58:48 UTC
+Selected interval   2026-12-28 20:28:48 to 2026-12-28 20:58:48 UTC (end excluded)
+Windows log times may lag actual activity. No independent clock or continuous capture verified.
+YELLOW    Review needed    |    Checks completed  7 of 7
+Check the event details and original gameplay. Security tools or unrelated activity may explain the record.
+Log continuity unknown. Live memory, devices and external aids unverified.
+
+Boot mode    UEFI reported
+  Boot mode only. Secure Boot has a separate check.
+TPM version    2.0 reported
+  Local TPM version only. Readiness and remote attestation are unknown.
+Secure Boot    On in Windows
+  Local Windows state. Check the publisher's requirements separately.
+Sysmon activity    Game threads linked to file   1
+  SHA-256 compared for 2 of 3 system process-start records.
+  Game name filter. Starts 1, exits 1, opens 1, images 1, threads 1, image alerts 0.
+  System driver loads 1, logging changes/errors 0, unlinked events 0. Lead logged at 20:28:53 UTC.
+  Source and target pairs with an open followed by a thread   1.
+  An open handle does not prove memory use. Security tools can create threads.
+  Selected file matches by SHA-256. Starts 1, game module loads 0 (hashes checked 1), system driver loads 0 (hashes checked 1).
+  Game opens linked to the file 1, threads 1. First file match at 20:28:50 UTC.
+  A driver load is system-wide. These records cannot establish intent.
+  Candidate records examined  8
+
+Code Integrity    Blocks 0  /  Audits 1  /  File matches 1
+  Game requester name only. Linked signature records 2. Compared 1 whole-file hashes. Selected file matches in 1 audits and 0 blocks. First match at 20:28:51 UTC.
+  A policy block is a prevented action. An audit is informational. Neither establishes use.
+  Candidate records examined  5
+
+Defender alerts    Game-related alerts 1  /  Driver blocks 0
+  First alert logged at 20:28:52 UTC. Recorded labels include MS-14 HackTool:Win32/Gamehack!atmn. Linked responses 1. A response can mean Allow.
+  Vulnerable driver write rule, blocks 0, audits 1. First driver rule record at 20:28:52 UTC.
+  A blocked write or audit cannot establish a load. No attribution to a game or player.
+  Candidate records examined  4
+
+Selected file    Embedded signature verified offline
+  No match in the historical file safety list. No trusted game-build baseline. Offline checks may lack revocation data.
+
+The first named alert was logged between one game start and its matching exit. Timing alone cannot link the alert to play.
+
+Alert catalog MS-2026-12-28 / 14 names and one vulnerable-driver rule. General Windows security categories.
+
+Safety reference AC / 61 historical fingerprints / Activision Research, 24 Mar 2021, pp. 11-18.
+A match indicates a potential security risk. It does not establish cheating.
+
+Compare this receipt with the live call. A checksum cannot prove who generated it.
+--- Checked observations v2 ---
+MC2 WZ742Q Match 1798491528 1798491528 1798489728 1798491528 0 WZ-02
+Firmware OK 0 Uefi
+Tpm OK 0 V2
+SecureBoot OK 0 1
+Sysmon OK 8 1 1 1 1 1 1 0 0 0 1798489733 0 0 3 2 1 1 1 0 1 0 1 1 1798489730 1 1798489729 1798489740
+Integrity OK 5 1 0 2 1 1 1 0 1798489731
+Defender OK 4 1 1 1798489732 8192 0 1 1798489732
+File OK 0 Embedded 0
+SHA256 4ce9c051851829439accdc6e4cda0596b3221d27576a827d5bbfadfb546bc48f

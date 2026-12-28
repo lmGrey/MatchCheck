@@ -1,0 +1,165 @@
+MATCHCHECK 0.3.0     WINDOWS 11 x64     INTERNAL TEST ONLY
+==========================================================
+
+This build is unsigned. Keep it in a private test environment. Do not ask
+players to bypass a warning or disable any protection. An organizer should
+publish the expected signer and SHA-256 independently for a public release.
+A matching checksum alone cannot identify the publisher.
+
+Test your own PC
+----------------
+Keep games closed. Extract the ZIP and open MatchCheck.exe normally.
+Self-test opens first. Read both confirmation boxes. If you agree,
+check both and choose Run self-test. You need no game, account, code
+or time window. This checks boot mode, TPM version and Secure Boot.
+No report is saved. A green result covers only those three settings.
+
+Review with a referee
+---------------------
+Choose Referee checks to see the game, log and file options.
+Warzone is the default for a review. You can also choose CS2 or Overwatch.
+The profile changes the game name filter. It cannot identify a player or
+prove what they did. This is an independent tool. It has no publisher access.
+
+1. Follow event deadlines first. During play or an official hold, leave the
+   checker closed. Use the organizer's manual process if you prefer.
+2. For an authorized private test, use Extract All and open MatchCheck.exe
+   normally on a standard account. No installation, administrator access,
+   account sign-in or background service is needed.
+3. Choose the scope privately. Keep all supported games closed. Share only
+   the MatchCheck window if needed. The referee reads a fresh six-character
+   referee code to link the result to the call. Never enter a password
+   or verification code from another service.
+4. Review the choices, confirm both boxes, then press Run check. Cancel or
+   press Escape to discard a running check. A stopped run has no verdict.
+5. Read the reason and the checks completed. Compare the report ID on the
+   call. Keep the original gameplay available under the event's rules.
+
+Choose the smallest useful scope
+--------------------------------
+Setup only      Windows boot mode, TPM version and Secure Boot state.
+Match review    Setup plus selected existing Sysmon, Code Integrity and/or
+                Defender records. Set both times in UTC.
+                Up to four hours in the last seven days, end excluded.
+                One local file is optional. No new logging is enabled.
+Second PC       On a second consenting Windows PC, check existing Sysmon
+                start hashes and/or Defender records. No boot checks or
+                game-specific activity query. One local file is optional.
+File only       One local EXE, DLL or SYS up to 256 MiB. Choose privately
+                by dropping the item or pasting Copy as path. Never obtain
+                or run a suspect file to test it. Avoid synced locations.
+
+What can be reviewed
+--------------------
+Sysmon compares available SHA-256 start values with the historical file
+safety list. Match review can also show related game threads, image alerts,
+opens, modules, driver counts and gaps. Many PCs lack these records.
+
+Choose one known local file privately to compare its exact bytes with
+records in the agreed time window. Match review can compare process starts,
+game module loads, system driver loads and Code Integrity decisions. Second
+PC compares starts only. The chosen file's path and digest stay out of
+reports. A recorded load or program start does not establish what it did.
+
+Code Integrity counts Windows policy audits and blocks for a game name.
+Only a whole-file SHA-256 field can support an optional file match. A policy
+or antivirus block describes an intervention. Do not infer successful use.
+
+Defender checks 14 exact GameCheat or GameHack category names and one
+vulnerable-driver write rule. A named detection can concern another game,
+a download or an archive. A response can include Allow. A driver audit or
+blocked write cannot tell you that a driver loaded.
+
+RUT, AIO, third-party panels and ordinary streaming tools cannot be
+classified by name. Compare permitted utilities and the original footage.
+No current commercial Warzone cheat signatures were verified for this build.
+
+Every check uses process names to pause for a possible open game. This
+safeguard is best effort. There are no live memory reads, device IDs,
+keyboard recording or screen capture. The app reads no browser history.
+Checks use local Windows APIs with no uploads or online reputation queries.
+Windows and other software can have their own records and policies.
+
+How to read a result
+--------------------
+GREEN     No flags in completed setup or single-file checks only.
+YELLOW    Review a specific observation, or coverage was incomplete.
+          Missing information carries no suspicion. Even a successful
+          match query cannot verify a continuous record of play.
+RED       Exact match to one of 61 historical malware fingerprints
+          published by Activision Research in 2021. Keep the file closed
+          and seek security support. This is a file safety warning only.
+
+No color establishes cheating, fair play or eligibility. MatchCheck cannot
+rule out memory-only changes, spoofing, external hardware, macros, new
+cheats or a second PC. No automated penalties. Have officials review the
+original evidence and relevant rules.
+
+Two-PC review
+-------------
+1. Both owners must agree. Run Match review on the game PC and Second PC
+   on the other PC. Set the identical game, referee code and UTC start and
+   end times, including seconds. Start the checks within 15 minutes.
+2. Record both live IDs. Stop sharing before saving or opening any reports.
+   Use an event-approved private route for a report only with permission.
+   Do not send program files or request access to anyone else's computer.
+3. From the original or reopened match result, choose Compare PCs. Open the
+   other owner's Second PC TXT report. Compare both IDs with the live call.
+   The tool verifies matching report fields. It cannot prove two different
+   computers, a physical connection, or what another person saw or did.
+
+Privacy and removal
+-------------------
+Nothing is saved automatically by MatchCheck. View details previews the
+redacted text. Stop sharing before choosing any file or saving. Choose a
+private, unsynced folder with Save report. It creates a new UTC-named TXT
+file. It inherits the folder's permissions. The referee code, times, checks,
+outcomes and report ID can link a report to the event. Anyone with the file
+can read or alter it. Agree on access and a deletion date first.
+
+To reopen a report, set the same game, scope, log options and exact UTC
+window. Select Open report, confirm the file option, enter the original
+code and choose a TXT file. Compare the ID with the one you saw live.
+Reports expire after seven days or when the bundled profiles expire,
+whichever comes first. Use the original app version. A report and referee code
+cannot authenticate a PC.
+
+Close the app and delete the extracted files and ZIP to remove it. Delete
+any exports separately when authorized. The app cannot erase other copies.
+
+References and third-party notices
+-----------------------------
+Activision Research, Cheating Cheaters, March 24, 2021, pages 11-18.
+https://www.activision.com/cdn/research/cheating_cheaters_final.pdf
+Warzone support and the official readiness wizard
+https://support.activision.com/en/articles/trusted-platform-module-and-secure-boot
+Microsoft Defender alert names / edition MS-2026-12-28
+MS-01  PUA:Win32/GameCheat                2023-08-21
+MS-02  PUA:Win32/GameHack                 2018-03-14
+MS-03  PUA:Win64/GameHack                 2023-08-28
+MS-04  HackTool:Win32/GameHack            2016-06-23
+MS-05  HackTool:Win64/GameHack            2019-02-02
+MS-06  HackTool:Win32/GameHack!MSR        2019-09-23
+MS-07  Trojan:Win32/GameHack              2017-10-04
+MS-08  HackTool:Win32/GameHack!MTB        2019-11-13
+MS-09  Trojan:Win64/GameHack!MSR          2024-02-14
+MS-10  Trojan:Win64/GameHack!MTB          2024-02-26
+MS-11  HackTool:Win32/GameHack!AMTB       2025-05-20
+MS-12  Trojan:Win32/Gamehack!atmn         2026-12-08
+MS-13  HackTool:Win64/GameHack!AMTB       2026-12-09
+MS-14  HackTool:Win32/Gamehack!atmn       2026-12-22
+https://www.microsoft.com/en-us/wdsi/threats
+Microsoft ASR driver rule 56a863a9-875e-4185-98a7-b882c64b5ce5
+https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
+Profile window ends 28 Dec 2027 at 00:00 UTC.
+
+Third-party references
+----------------------
+These references apply only to the named dependencies. No license is
+granted here for MatchCheck itself.
+
+windows-sys 0.61.2 and windows-link 0.2.1 (Microsoft)
+https://github.com/microsoft/windows-rs/blob/master/license-mit
+Rust standard library 1.98.1 (The Rust Project Contributors)
+https://github.com/rust-lang/rust/blob/main/LICENSE-MIT
+https://rust-lang.org/policies/licenses/

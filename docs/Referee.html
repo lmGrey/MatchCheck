@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilWgDlC8/3fvUUIi1qoHFIVcggRczi7lsFHzU1neAnw='; style-src 'sha256-F00M1X2xvbII5xoPJeQ1zicWGHWODeTvR3DHQPK430U='; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MatchCheck / Referee desk</title>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f1f5f2;
+  --ink:#122f2d;
+  --muted:#4c6663;
+  --teal:#086456;
+  --line:#d1dfd8;
+  --mint:#e2f3eb;
+  --gold:#824611;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1232px;margin:auto;padding:22px clamp(14px,3vw,38px) 26px}
+header,.row,.actions,.tabs,.steps,footer,.intro{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row,.tabs,footer{justify-content:space-between}
+header{padding-bottom:16px}
+h1,h2,h3,p{margin:0}
+h1{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.7px;line-height:1.2}
+h1 span{font-weight:400;color:var(--muted)}
+h1 svg{width:33px;color:var(--teal)}
+h2{font-size:20px;letter-spacing:-.45px;line-height:1.25}
+h3{font-size:16px}
+small,.hint{display:block;color:var(--muted);font-size:13px;line-height:1.48}
+.hint{margin:6px 0 0}
+time{font-size:13px;color:var(--muted)}
+.grid,.stack,.fields{display:grid;gap:16px;align-items:start;min-width:0}
+.grid{grid-template-columns:minmax(340px, .95fr) minmax(0,1.55fr);gap:20px}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0;box-shadow:0 2px 3px #17362b05}
+.intro{background:#e0eee8;border-radius:10px;padding:12px 16px;font-size:14px;gap:6px 14px}
+.intro strong{color:#0d594c}
+.intro .line{color:#a2bdb4}
+.tabs{margin:12px 0 18px;border-bottom:1px solid #c2d3cd}
+.steps{flex-wrap:nowrap;gap:8px}
+button[role=tab]{display:flex;align-items:center;gap:9px;padding:13px 16px;background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;position:relative;bottom:-1px;color:var(--muted)}
+button[role=tab] span{font:600 12px/1.9 "Segoe UI",sans-serif;border-radius:50%;background:#dde7e1;width:23px;color:#38584f}
+button[role=tab]:hover{color:var(--teal);background:#e7efe9}
+button[aria-selected=true]{border-color:var(--teal);color:var(--teal)}
+button[aria-selected=true] span{background:var(--teal);color:white}
+#summary{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.privacy{color:var(--muted);font-size:13px}
+.privacy strong{color:var(--ink)}
+footer{margin-top:18px;border-top:1px solid #c2d3cd;padding-top:15px;gap:10px}
+footer .privacy{flex:1 1 420px}
+.challenge{background:#103e38;color:white;border-color:#103e38}
+.challenge .hint,.challenge summary{color:#d6e9e2}
+.challenge h2{color:white}
+.challenge .sub{color:#b7ded1}
+.challenge button{background:#d7f7be;color:#143e30;border-color:transparent}
+.challenge button:hover{background:white}
+.challenge .row{margin:10px 0 0}
+.challenge output:empty{display:none}
+.challenge .fields{gap:12px}
+.challenge fieldset,.challenge .idFields{margin-top:16px;padding-top:14px;border-top:1px solid #426760}
+.challenge input{border-color:transparent}
+.challenge :focus-visible{outline-color:#ffd880}
+.challenge label{font-weight:500}
+.mono,time,#code{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}
+#code{display:block;font-size:clamp(27px,3vw,36px);font-weight:bold;letter-spacing:.12em;line-height:1.25}
+#code.waiting{color:#b8d1c8}
+.kicker,.sub{display:inline-block;color:#0b6453;font-size:12px;font-weight:600}
+.kicker{background:var(--mint);padding:4px 9px;border-radius:6px}
+.status{display:flex;align-items:center;gap:7px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#138166}
+label,legend{display:block;font-weight:600;font-size:13px}
+label small{font-weight:400;margin-top:4px}
+fieldset{padding:0;margin:16px 0 0;border:0;min-width:0}
+input,select,textarea,button{font:inherit;min-width:0;color:var(--ink);border:1px solid #91a9a0;border-radius:7px;padding:9px 10px;background:#fff}
+input,select,textarea{display:block;width:100%;font-weight:400;font-size:14px;margin-top:5px}
+textarea{resize:vertical;min-height:72px}
+input::placeholder,textarea::placeholder{color:#5e736c;opacity:1}
+button{font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+button:hover{background:#ecf5ef}
+button.primary{color:#fff;background:var(--teal);border-color:var(--teal);padding-inline:16px}
+button.primary:hover{background:#074a42}
+button:disabled{opacity:.64;cursor:default}
+fieldset:disabled input,fieldset:disabled textarea,fieldset:disabled select{color:var(--muted);opacity:1;background:#f2f6f3}
+:focus-visible{outline:3px solid #ad5617;outline-offset:3px}
+.notice{padding:10px 12px;margin-top:12px;border-radius:8px;background:#ecf4f0;color:#285347;font-size:13px;overflow-wrap:anywhere}
+.notice p+p{margin-top:9px}
+.warn{color:var(--gold);background:#fff1d7}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}
+input[type=checkbox]{margin:2px 0 0;flex:0 0 auto;height:17px;width:17px;accent-color:var(--teal)}
+.deadline{margin:13px 0 0}
+.deadline .row{gap:4px}
+.deadline small{font-size:12px}
+.deadline input[type=text]{padding:7px 9px}
+summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;padding:3px 0}
+details{margin-top:10px}
+details p{margin:6px 0;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.controls details[open]{flex-basis:100%}
+#hardware .fields{grid-template-columns:minmax(0,1fr)}
+.timeline{padding:0;list-style:none;margin:10px 0 0}
+.timeline li,.review{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.timeline li:last-child{padding-bottom:0}
+.timeline li .row{flex-wrap:nowrap}
+.timeline button{font-size:12px;min-height:32px;padding:5px 9px}
+.timeline p,.review p{white-space:pre-wrap;font-size:14px}
+.timeline p{margin:6px 0}
+#feedback,#reviewError{color:var(--gold);font-size:14px}
+#feedback:empty,#reviewError:empty{display:none}
+#compareArea,#compare,#next{margin-top:12px}
+#paper,[hidden]{display:none!important}
+@media(max-width:940px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card{padding:18px}.stack,.grid{gap:14px}
+  .tabs{gap:2px}
+  .steps{gap:4px}
+  #summary:not(.warn){display:none}
+  #summary.warn{padding:4px 8px;margin-bottom:7px;font-size:12px}
+  .intro .line{display:none}
+  .intro p{flex-basis:100%}
+}
+@media(max-width:580px){
+  main{padding-top:15px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  h1 svg{width:26px}
+  .actions{gap:7px}
+  header .actions{width:100%}header time{width:100%}
+  .card{padding:16px}
+  .intro{font-size:13px;padding:10px 14px}
+  .steps{width:100%;justify-content:space-between}
+  button[role=tab]{font-size:13px;gap:6px;padding:10px 3px}
+  button[role=tab] span{font-size:11px;width:20px}
+  .tabs{margin:6px 0 13px}
+  input,select,textarea{font-size:16px}
+  #code{font-size:25px}
+  .challenge .row{gap:7px}
+  footer button{width:100%}
+}
+@media(max-width:350px){button[role=tab] span{display:none}.challenge .row{flex-wrap:wrap}.actions{gap:5px}}
+@media(forced-colors:active){button[aria-selected=true]{border-bottom:3px solid Highlight}button[role=tab] span{border:1px solid ButtonText}}
+@media print{
+  @page{margin:16mm}
+  body{background:white;color:#111;font-size:10pt}
+  main{display:none!important}
+  #paper{display:block!important}
+  #paper h1{font-size:17pt}
+  #paper h2{font-size:13pt;border-bottom:1px solid #888;padding-top:12pt;break-after:avoid}
+  #paper p{white-space:pre-wrap;margin:5pt 0;overflow-wrap:anywhere;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 34 34" aria-hidden="true" fill="none"><rect x="1" y="1" width="32" height="32" rx="9" fill="currentColor"/><path d="m9 17 5 5 11-12" fill="none" stroke="#def7d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>MatchCheck <span>/ Referee desk</span></h1>
+    <div class="actions"><time id="now" aria-label="Current UTC time"></time><button id="reset">Clear case</button><button class="primary" id="print">Print private case</button></div>
+  </header>
+  <aside class="intro" aria-label="Getting started">
+    <strong class="status">Offline worksheet · No PC scan</strong>
+    <span class="line" aria-hidden="true">|</span>
+    <p>Testing your own PC? Choose <strong>Self-test</strong> in the Windows app. No game or referee code needed.</p>
+  </aside>
+  <noscript>This worksheet needs JavaScript in your browser. No internet connection is required.</noscript>
+  <div class="tabs">
+    <div class="steps" role="tablist" aria-label="Case sections">
+      <button id="sessionTab" role="tab" aria-controls="session" aria-selected="true"><span aria-hidden="true">1</span>Session</button>
+      <button id="footageTab" role="tab" aria-controls="footage" aria-selected="false" tabindex="-1"><span aria-hidden="true">2</span>Footage</button>
+      <button id="reviewsTab" role="tab" aria-controls="assess" aria-selected="false" tabindex="-1"><span aria-hidden="true">3</span>Reviews</button>
+    </div>
+    <p id="summary"></p>
+  </div>
+  <div id="session" class="grid" role="tabpanel" aria-labelledby="sessionTab">
+    <div class="stack">
+      <section class="card challenge">
+        <h2>Referee code</h2>
+        <p class="hint">Read the six-character code to the tester. They enter it in MatchCheck to link their result to this call.</p>
+        <div class="row"><output class="waiting" id="code" aria-label="Referee code" aria-live="polite">------</output><button id="generate">New code</button></div>
+        <p class="hint" id="issued">Choose New code once the tester shares just the app window. Never enter a password or sign-in code.</p>
+        <div class="fields idFields">
+          <label>Live report ID<input id="liveId" class="mono" maxlength="18" placeholder="1234-ABCD-5678" spellcheck="false" aria-describedby="pair"></label>
+          <label>Reopened ID<input id="copyId" class="mono" maxlength="18" placeholder="Optional" spellcheck="false" aria-describedby="pair"></label>
+        </div>
+        <output class="hint" id="pair" aria-live="polite"></output>
+        <details id="pairDesk">
+          <summary>Optional second PC</summary>
+          <p class="hint">Get permission from both owners. Use the same referee code, game and exact match window. Run Match review on the game PC and Second PC on the other. Start within 15 minutes of each other. Compare reports privately in the app.</p>
+          <fieldset id="pairFields" class="fields">
+            <label>Second live ID<input id="secondLive" class="mono" maxlength="18" placeholder="5678-ABCD-1234" spellcheck="false"></label>
+            <label>Second reopened ID<input id="secondCopy" class="mono" maxlength="18" placeholder="Optional" spellcheck="false"></label>
+            <label class="full">Game PC run start · UTC<input id="primaryAt" class="mono" maxlength="19" placeholder="YYYY-MM-DD HH:MM:SS"></label>
+            <label class="full">Second PC run start · UTC<input id="secondaryAt" class="mono" maxlength="19" placeholder="YYYY-MM-DD HH:MM:SS"></label>
+          </fieldset>
+          <output class="hint" id="pairHint" aria-live="polite"></output>
+        </details>
+      </section>
+      <section class="card">
+        <div class="row"><h2>Event deadlines</h2><span class="kicker" id="deadlineCount">None set</span></div>
+        <p class="hint">File urgent disputes first. Pause checks during an official hold.</p>
+        <details id="schedule">
+          <summary>Set or review deadlines</summary>
+          <p class="hint">Follow the organizer’s rules. Enter UTC times. A check mark records your own action only.</p>
+          <div id="deadlines"></div>
+        </details>
+      </section>
+    </div>
+    <section class="card">
+      <div class="row"><h2>Match details</h2><span class="kicker">Optional</span></div>
+      <p class="hint">Use aliases only. Agree on the rule and scope before collecting any information.</p>
+      <fieldset class="fields" id="matchFields">
+        <label>Case alias and map<input id="alias" maxlength="70" placeholder="Case 04 · Map 2"></label>
+        <label>Event, rule and version<input id="rule" maxlength="130" placeholder="Rule number and date"></label>
+        <label>Game, playlist and input<input id="setup" maxlength="100" placeholder="Warzone · Controller"></label>
+        <label>Profile and agreed checks<input id="scope" maxlength="120" placeholder="WZ-02 · Match review"></label>
+        <label>Start · UTC<input id="start" class="mono" maxlength="19" placeholder="YYYY-MM-DD HH:MM:SS" aria-describedby="windowHint"></label>
+        <label>End · UTC<input id="end" class="mono" maxlength="19" placeholder="YYYY-MM-DD HH:MM:SS" aria-describedby="windowHint"></label>
+        <label class="full">Alternative procedure and appeal contact<input id="appeal" maxlength="150" placeholder="Manual review · event desk"></label>
+      </fieldset>
+      <p id="windowHint" class="notice" aria-live="polite"></p>
+      <div class="controls">
+        <details><summary>Convert local time to UTC</summary>
+          <p>Use the UTC offset for the match date, including daylight saving. For example, enter −05:00 as -05:00.</p>
+          <label>Local date and time<input class="mono" id="local" maxlength="19" placeholder="YYYY-MM-DD HH:MM:SS"></label>
+          <label>UTC offset<input class="mono" id="zone" maxlength="6" placeholder="-05:00"></label>
+          <output id="utcHint" class="hint" aria-live="polite"></output>
+        </details>
+        <details><summary>Before the call</summary>
+          <p>Confirm the event permits this tool and the exact build. If consent is absent, use the organizer’s alternative. Respect any official hold. The unsigned Windows build is for private testing only.</p>
+          <p>Agree on the profile, exact source choices, allowed recording, evidence contacts, appeal route and deletion date. Ask for the original perspective if allowed. Keep recordings and private folders off the shared screen.</p>
+          <p>A green setup or file result covers that scope only. A yellow gap carries no suspicion. A red security match calls for professional support. No color settles a dispute.</p>
+        </details>
+        <details><summary>Questions a PC check leaves open</summary>
+          <p>Compare settings, accessibility accommodations, allowed overlays, aim assist and controller rules before considering recoil scripts, macros or modified inputs. Check audio, teammate calls, equipment effects, cuts and broadcast delay.</p>
+          <p>External devices, DMA, a second PC and vision aids need authorized hardware review or publisher evidence. Spoofing, lobby manipulation, VPN use, boosting and collusion require relevant independent records. A connection issue or a claimed hardware ID cannot establish these.</p>
+          <p>Use official tools for publisher findings. Do not request serial numbers, private histories, credentials or remote access. A local alert timestamp may lag the action.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <div id="footage" class="grid" role="tabpanel" aria-labelledby="footageTab" hidden>
+      <section class="card">
+        <div class="row"><h2>Warzone review guide</h2><span class="kicker">Manual checks</span></div>
+        <p class="hint">Choose a concern for questions to ask. A filename, setup or missing record cannot establish misconduct. Use the event rule in force for this map.</p>
+        <fieldset id="guideFields">
+          <label>Concern<select id="focus">
+            <option value="general">Choose a focus</option>
+            <option value="panels">RUT, AIO, unlock tools or third-party panels</option>
+            <option value="activity">Suspected injection or game modification</option>
+            <option value="second">Second PC, DMA or vision assistance</option>
+            <option value="input">Input devices, macros or recoil</option>
+            <option value="pov">Aim, radar or information advantage</option>
+          </select></label>
+          <div id="questions" class="notice" aria-live="polite"></div>
+          <details id="hardware">
+            <summary>Voluntary input and display check</summary>
+            <p>Ask the owner to describe which PC runs the game, where video travels and which device returns inputs. Confirm capture, streaming and allowed accessories against the event rules. Never request a room scan or full desktop share.</p>
+            <p>Optional self-report on the game PC only. Privately look in Windows Security → Device security → Core isolation details → Memory access protection. Alternatively, read only Kernel DMA Protection in System Information. Leave settings unchanged. This Windows protection has limited coverage. On, off or unavailable cannot confirm or exclude an external aid.</p>
+            <div class="fields">
+              <label>Second PC role<select id="role"><option>Unreviewed</option><option>No second PC reported</option><option>Streaming or capture reported</option><option>Other acknowledged use</option><option>Unknown or declined</option></select></label>
+              <label>DMA protection self-report<select id="protection"><option>Unreviewed</option><option>Reported on</option><option>Reported off</option><option>Unavailable or declined</option></select></label>
+              <label class="full">Input, display and capture route · no personal details<input id="route" maxlength="180" placeholder="Game PC → capture → stream PC"></label>
+            </div>
+          </details>
+        </fieldset>
+      </section>
+      <section class="card">
+        <div class="row"><h2>Match timeline</h2><span class="kicker" id="counts"></span></div>
+        <p class="hint">Enter a clip ID, time and visible fact. Leave timing corrections blank unless you can align this clip to the match.</p>
+        <form id="bookmark" autocomplete="off">
+          <fieldset class="fields" id="clipFields">
+            <label>Clip ID<input id="clip" required maxlength="24" pattern="[A-Za-z0-9_\-]{1,24}" title="Use letters, digits, underscores or hyphens" placeholder="POV-1"></label>
+            <label>Original source ID<input id="origin" maxlength="24" pattern="[A-Za-z0-9_\-]{1,24}" title="Use letters, digits, underscores or hyphens" placeholder="Leave blank for original"></label>
+            <label>Perspective<select id="kind"><option>Player POV</option><option>KillCam</option><option>Spectator</option><option>Broadcast</option><option>Second PC capture</option><option>Permitted input view</option><option>Other permitted source</option></select></label>
+            <label>Time in clip<input id="stamp" class="mono" required maxlength="10" placeholder="MM:SS or HH:MM:SS"></label>
+            <label>Offset in seconds<input type="number" id="offset" min="-86400" max="86400" step="1" placeholder="e.g. -90"><small>Add to clip time for elapsed match time.</small></label>
+            <label>Uncertainty in seconds (±)<input type="number" id="uncertain" min="0" max="86400" step="1" placeholder="Unknown"><small>Leave unknown when alignment is unclear.</small></label>
+            <label class="full">Observable moment or shared reference<textarea id="fact" required maxlength="350" rows="2" placeholder="Describe what the footage shows, including any cuts or missing context."></textarea></label>
+            <div class="actions full"><button class="primary">Add bookmark</button><small>Reposts and edits share the original source ID.</small></div>
+            <p id="feedback" class="full" role="alert"></p>
+          </fieldset>
+        </form>
+        <details id="how"><summary>How to align clips and copies</summary>
+          <p>If the match starts at 01:30 in the recording, enter -90. If a clip begins 20 seconds into the match, enter 20. Use an anchor visible in both views. Keep speed changes or cuts in separate clips.</p>
+          <p>For a copy, enter a new clip ID and the earliest known original source ID. Grouping relies on the labels you enter. Different labels do not guarantee independent evidence.</p>
+        </details>
+        <ol id="timeline" class="timeline" aria-live="polite"></ol>
+      </section>
+  </div>
+  <div id="assess" class="grid" role="tabpanel" aria-labelledby="reviewsTab" hidden>
+    <div class="stack">
+      <section class="card">
+        <h2>Before reviewing</h2>
+        <p class="hint">Take turns privately at this desk. Keep PC findings out of view until both reviewers finish. Hidden notes still exist in the browser tab and can be inspected by anyone with access.</p>
+        <p class="notice">Check the lead-up, missed shots, teammate pings, UAVs, perks, native aim assist, weapon setup and latency. A KillCam can omit clues the player had.</p>
+      </section>
+      <section class="card">
+        <h2>Timeline summary</h2>
+        <p id="recapHint" class="hint"></p>
+        <ol id="recap" class="timeline"></ol>
+      </section>
+    </div>
+    <section class="card">
+        <div class="row"><h2>Independent review</h2><span class="kicker" id="reviewCount">0 of 2 recorded</span></div>
+        <form id="review" autocomplete="off">
+          <fieldset class="fields">
+            <legend id="reviewTitle">Reviewer 1</legend>
+            <label>Reviewer alias<input id="name" required maxlength="24" placeholder="Ref A"></label>
+            <label>Initial view<select id="view" required><option value="">Choose independently</option><option>Inconclusive</option><option>No further action supported</option><option>Clarify the rule</option><option>Refer to event officials</option></select></label>
+            <label class="full">Observation and scope<textarea id="observation" required maxlength="700" placeholder="Cite a bookmark and the event rule. Leave unsupported claims out."></textarea></label>
+            <label class="full">Plausible alternative, counterevidence or gap<textarea id="alternative" required maxlength="700" placeholder="What might explain this? What is missing?"></textarea></label>
+            <div class="actions full"><button id="seal">Hide first review</button><small>Recording a review locks the match and timeline.</small></div>
+            <p role="alert" class="full" id="reviewError"></p>
+          </fieldset>
+        </form>
+        <p class="notice" hidden id="handoff">First review hidden. Pass the private desk to the second reviewer.</p>
+        <button id="next" hidden>Begin second review</button>
+        <button id="compare" class="primary" hidden>Compare both reviews</button>
+        <div id="compareArea" hidden>
+          <div id="reviews"></div>
+          <label>Differences, player response, next step and appeal route<textarea id="decision" maxlength="1400" placeholder="Record disagreements explicitly. Leave unresolved questions open for an authorized reviewer."></textarea></label>
+        </div>
+      </section>
+  </div>
+  <footer>
+    <p class="privacy"><strong>Keep this tab private.</strong> No uploads or autosave. Reloading clears the case. Print only when permitted.</p>
+    <button class="primary" id="continue">Continue to footage →</button>
+  </footer>
+</main>
+<article id="paper"></article>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const value = id => $(id).value.trim();
+const utc = t => new Date(t).toISOString().slice(0,19).replace('T',' ');
+const make = (kind, text, cls='') => {
+  const el = document.createElement(kind);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+const marks = [], reviews = [];
+let issued = '', compared = false;
+const tabs=Array.from(document.querySelectorAll('[role=tab]'));
+let current=0;
+function activate(index, move=false){
+  current=index;
+  tabs.forEach((tab,i)=>{
+    const selected=i===index;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+    $(tab.getAttribute('aria-controls')).hidden=!selected;
+  });
+  $('continue').hidden=index===tabs.length-1;
+  $('continue').textContent=index===0?'Continue to footage →':'Continue to reviews →';
+  if(move){
+    tabs[index].focus({preventScroll:true});
+    document.querySelector('.tabs').scrollIntoView({block:'start'});
+  }
+}
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>activate(i);
+  tab.onkeydown=e=>{
+    const last=tabs.length-1;
+    const destination={ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1,Home:0,End:last}[e.key];
+    if(Number.isInteger(destination)){
+      e.preventDefault();
+      activate(destination);
+      tabs[destination].focus();
+    }
+  };
+});
+$('continue').onclick=()=>activate(Math.min(current+1,tabs.length-1),true);
+const deadlines = ['File score dispute', 'Report misconduct', 'Preserve permitted evidence', 'Submit appeal', 'Delete retained copies'];
+for(const [i,title] of deadlines.entries()){
+  const group=make('div','','deadline'), row=make('div','','row');
+  const label=make('label','','check'), box=make('input',''), input=make('input',''), status=make('small','');
+  box.type='checkbox'; box.id='done'+i;
+  label.append(box, title);
+  input.type='text'; input.id='due'+i; input.className='mono'; input.maxLength=19;
+  input.placeholder='YYYY-MM-DD HH:MM:SS'; input.setAttribute('aria-label',title+' deadline in UTC');
+  status.id='status'+i;
+  row.append(label,status); group.append(row,input); $('deadlines').append(group);
+}
+document.querySelectorAll('input,textarea,select').forEach(el=>el.autocomplete='off');
+
+function parse(s){
+  if(!/^(19[789]\d|20\d\d)-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(s)) return null;
+  const exact=s.length===16?s+':00':s;
+  const t=Date.parse(exact.replace(' ','T')+'Z');
+  return Number.isFinite(t)&&utc(t)===exact?t:null;
+}
+function tick(){
+  const now=Date.now();
+  $('now').textContent=utc(now)+' UTC';
+  let planned=0, past=0, errors=0;
+  deadlines.forEach((_,i)=>{
+    const field=value('due'+i), cut=parse(field), style=$('status'+i);
+    const minutes=Math.ceil((cut-now)/60000);
+    const done=$('done'+i).checked;
+    if(field&&cut===null)errors++;
+    else if(cut!==null&&!done){planned++;if(cut<=now)past++;}
+    style.textContent=field&&cut===null?'Check date':done?'Done':cut===null?'':cut<=now?'Past deadline':minutes>1440?Math.floor(minutes/1440)+'d left':minutes+'m left';
+    style.className=field&&(cut===null||(!done&&cut<=now))?'warn':'';
+  });
+  const status=errors?'Check dates':past?past+' overdue':planned?planned+' pending':
+    deadlines.some((_,i)=>$('done'+i).checked)?'None pending':'None set';
+  $('deadlineCount').textContent=status;
+  $('deadlineCount').className='kicker'+(errors||past?' warn':'');
+  const progress=marks.length+' bookmark'+(marks.length===1?'':'s')+' · '+reviews.length+' of 2 reviews';
+  $('summary').textContent=(errors||past?status+' · ':'')+progress;
+  $('summary').className=errors||past?'warn':'';
+  $('now').dateTime=new Date(now).toISOString();
+}
+function windowHelp(){
+  const start=parse(value('start')),end=parse(value('end')), hint=$('windowHint');
+  let warning='';
+  if(start===null||end===null) warning='Use UTC for the agreed match window. A game launch before the start may be missing.';
+  else if(end<=start) warning='The end must be after the start.';
+  else if(end>Date.now()) warning='Wait until play ends before running MatchCheck.';
+  else if(end-start>14400000||Date.now()-start>604800000) warning='The app accepts up to 4 hours within the last 7 days. Keep this original window for manual review.';
+  hint.textContent=warning||('Duration '+((end-start)/60000).toFixed(1)+' min. The end time is excluded.');
+  hint.className=warning&&value('start')&&value('end')?'notice warn':'notice';
+}
+function convert(){
+  const wall=parse(value('local')), zone=value('zone').match(/^([+-])(\d{2}):(\d{2})$/);
+  const valid=wall!==null&&zone&&+zone[3]<60&&+zone[2]*60 + +zone[3]<=840;
+  $('utcHint').textContent=valid?utc(wall-(zone[1]==='+'?1:-1)*(+zone[2]*60 + +zone[3])*60000)+' UTC':'Enter a date, time and signed offset.';
+}
+function shortId(id){
+  const s=value(id).toUpperCase();
+  return /^(?:[0-9A-F]{4}-){2}[0-9A-F]{4}$/.test(s)?s:
+         /^[0-9A-F]{12}$/.test(s)?s.match(/.{4}/g).join('-'):'';
+}
+const guide={
+  general:['Start with an observable moment and a specific rule. Check the original recording, timeline and competing explanations.'],
+  panels:['Which item, panel or effect was actually visible? RUT and AIO are ambiguous labels. Check allowed acquisition, event unlocks and the publisher’s ruling before interpreting an item.',
+          'If the owner already knows the relevant local file and agrees, choose it privately alongside Sysmon. Compare file starts, module loads and linked activity. Never ask for the file or run it. A matching start cannot tell you which feature was used.'],
+  activity:['Review the recorded game start, loaded module, process opens, thread events and image warnings. Check whether the same source and game instance are linked.',
+            'Ask about permitted capture, accessibility, diagnostic and security tools. A policy block may have prevented the action. A Windows alert could concern a different game.'],
+  second:['Open Session → Optional second PC. Compare each report ID with its own live result. A second computer or capture device is not suspicious on its own.',
+          'Review the video and input route below. Label each original recording separately. Align a visible event across views and account for stream delay. A duplicated feed is one source. A local check cannot identify a hidden DMA or vision aid.'],
+  input:['Review the rules on scripts, macros, permitted devices and accessibility. Record the input route voluntarily. Do not log keystrokes, serials or private settings.',
+         'Compare repeated recoil sequences with the same weapon, attachments, distance and assist settings. Include misses and the full lead-up. Device ownership alone proves no automation.'],
+  pov:['Compare uncut player POV with allowed spectator footage. Check line of sight, teammate calls, UAV, pings, audio, native aim assist and latency.',
+       'Bookmark multiple comparable moments including misses. A KillCam can omit player cues. Escalate unresolved questions through official channels.']
+};
+function focusGuide(){
+  const key=value('focus');
+  $('questions').replaceChildren(...guide[key].map(s=>make('p',s)));
+  $('hardware').open=key==='second'||key==='input';
+}
+function compareSecond(){
+  const a=shortId('secondLive'), b=shortId('secondCopy'), g=shortId('liveId'), h=shortId('copyId');
+  const precise=id=>value(id).length===19?parse(value(id)):null;
+  const t=precise('primaryAt'),u=precise('secondaryAt');
+  let msg='Enter both live IDs and run starts. Include the dates and seconds.';
+  if(['liveId','copyId','secondLive','secondCopy'].some(id=>value(id)&&!shortId(id)))msg='Check each ID. Use 12 hex digits.';
+  else if((a&&b&&a!==b)||(g&&h&&g!==h))msg='One reopened ID differs from its live ID. Set that report aside.';
+  else if((value('primaryAt')&&t===null)||(value('secondaryAt')&&u===null))msg='Include a valid UTC date and the full time with seconds.';
+  else if(a&&g&&a===g)msg='The same report ID is in both roles. Recheck the original results.';
+  else if(a&&g&&t!==null&&u!==null){
+    const difference=Math.abs(t-u)/1000;
+    msg=difference>900?'Run starts are over 15 minutes apart. Keep the reviews separate.':
+        'Run starts differ by '+difference+' seconds. '+(b&&h?'Both ID pairs agree. ':'One or both copies are unconfirmed. ')+'Check the code, roles and interval in the app. This cannot verify the PCs.';
+  }
+  $('pairHint').textContent=msg;
+}
+function compareId(){
+  const a=shortId('liveId'),b=shortId('copyId');
+  let message='After the check, read the ID on the result screen. Compare it with the reopened report if shared.';
+  if((value('liveId')&&!a)||(value('copyId')&&!b))message='Check the ID. Use three groups of four hex digits.';
+  else if(a&&b)message=a===b?'IDs match. Check the scope, code and times too.':'Different IDs. Set the report aside and recheck the original result.';
+  else if(a)message='Live ID recorded. If a copy is shared, reopen it in MatchCheck and compare the ID.';
+  else if(b)message='Enter the ID you observed on the original call.';
+  $('pair').textContent=message; compareSecond();
+}
+function challenge(){
+  const linked=['liveId','copyId','secondLive','secondCopy','primaryAt','secondaryAt'];
+  if((issued||linked.some(id=>value(id)))&&!confirm('Generate a fresh code and clear previous report IDs and run times? This starts a new check.'))return;
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  // 32 symbols divide the byte range exactly. No fallback to Math.random().
+  try{
+    let code;
+    do { code=Array.from(crypto.getRandomValues(new Uint8Array(6)), b=>alphabet[b&31]).join(''); }
+    while(code===$('code').textContent);
+    for(const id of linked)$(id).value='';
+    compareId();
+    issued=utc(Date.now());
+    $('code').classList.remove('waiting');
+    $('code').textContent=code;
+    $('issued').textContent='Issued '+issued+' UTC. Match this code on the shared window. It cannot authenticate the PC.';
+  }catch{
+    $('issued').textContent='Could not create a new code. Use a trusted generator or continue with manual review.';
+  }
+}
+function elapsed(s){
+  if(!/^(\d{1,2}:\d\d:\d\d|\d{1,4}:\d\d)$/.test(s)) return null;
+  const parts=s.split(':').map(Number);
+  if(parts.slice(1).some(n=>n>=60)) return null;
+  return parts.reduce((n,p)=>60*n+p,0);
+}
+function duration(sec){
+  const n=Math.abs(sec);
+  return (sec<0?'−':'')+[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(i=>String(i).padStart(2,'0')).join(':');
+}
+const number=id=>value(id)===''?null:Number(value(id));
+function addBookmark(e){
+  e.preventDefault();
+  if(reviews.length)return;
+  const clip=value('clip').toUpperCase(), origin=value('origin').toUpperCase()||clip;
+  const at=elapsed(value('stamp')),offset=number('offset'), uncertainty=number('uncertain'),kind=value('kind'),fact=value('fact');
+  const error=s=>$('feedback').textContent=s;
+  if(at===null||!fact)return error('Use MM:SS or HH:MM:SS and enter a visible fact.');
+  if(uncertainty!==null&&offset===null)return error('An uncertainty applies to an offset. Leave both blank if alignment is unknown.');
+  if(marks.some(m=>m.clip===clip&&(m.origin!==origin||m.kind!==kind||m.offset!==offset||m.uncertainty!==uncertainty)))
+    return error('This clip already has a different source or timing. Use a separate clip ID for each edit.');
+  if(marks.some(m=>m.clip===origin&&m.origin!==origin||m.origin===clip&&origin!==clip))
+    return error('Use the earliest original ID. Avoid chains or loops between copies.');
+  if(marks.some(m=>m.clip===clip&&m.at===at&&m.fact===fact))return error('This exact bookmark is already on the timeline.');
+  const adjusted=offset===null?null:at+offset;
+  marks.push({clip,origin,at,offset,uncertainty,kind,fact,adjusted});
+  marks.sort((a,b)=>(a.adjusted??Infinity)-(b.adjusted??Infinity));
+  $('bookmark').reset(); error(''); drawTimeline(); $('clip').focus();
+}
+function markText(m){
+  const start=parse(value('start')),end=parse(value('end'));
+  const related=marks.some(other=>other!==m&&other.origin===m.origin);
+  const status=[m.kind+' · '+m.clip+' at '+duration(m.at),'Original '+m.origin];
+  if(m.origin!==m.clip)status.push('Copy');
+  if(related)status.push('Shared origin');
+  let timing='Time unaligned';
+  if(m.adjusted!==null){
+    timing='Match '+duration(m.adjusted)+' · offset '+m.offset+'s';
+    timing+=m.uncertainty===null?' · uncertainty unknown':' ± '+m.uncertainty+'s';
+    if(start!==null){
+      const t=start+m.adjusted*1000;
+      timing+=' · '+utc(t)+' UTC';
+      if(t<start||end!==null&&end>start&&t>=end)timing+=' · Outside window';
+      else if(m.uncertainty!==null&&(t-m.uncertainty*1000<start||end>start&&t+m.uncertainty*1000>=end))timing+=' · Boundary uncertain';
+    }
+  }
+  return [status.join(' · '),timing,m.fact];
+}
+function drawTimeline(){
+  const list=$('timeline'); list.replaceChildren();
+  tick();
+  $('recap').replaceChildren();
+  $('recapHint').textContent=marks.length?'Use the original footage alongside these bookmarks.':reviews.length?'No bookmarks were recorded before review.':'No bookmarks yet. You can add them in Footage before the first review.';
+  const roots=new Set(marks.map(m=>m.origin)).size;
+  $('counts').textContent=marks.length+' bookmark'+(marks.length===1?'':'s')+' · '+roots+' source group'+(roots===1?'':'s');
+  marks.forEach((m,i)=>{
+    const [title,time,fact]=markText(m),li=make('li',''),row=make('div','','row');
+    const copy=make('li','');
+    copy.append(make('strong',title),make('small',time,'mono'),make('p',fact));
+    $('recap').append(copy);
+    row.append(make('strong',title));
+    if(!reviews.length){
+      const remove=make('button','Remove');
+      remove.setAttribute('aria-label','Remove '+m.clip+' bookmark '+(i+1));
+      remove.onclick=()=>{marks.splice(i,1);drawTimeline();};
+      row.append(remove);
+    }
+    li.append(row,make('small',time,'mono'),make('p',fact));list.append(li);
+  });
+}
+function recordReview(e){
+  e.preventDefault();
+  if(reviews.length>=2)return;
+  const text=['name','view','observation','alternative'].map(value);
+  if(text.some(s=>!s)||reviews.some(r=>r[0].toUpperCase()===text[0].toUpperCase())){
+    $('reviewError').textContent='Use distinct reviewer aliases and complete both notes.';return;
+  }
+  if(!reviews.length&&['clip','origin','stamp','fact','offset','uncertain'].some(id=>value(id))){
+    $('reviewError').textContent='Open Footage and finish or clear the draft bookmark first. Your review stays here until you submit it.';return;
+  }
+  if(!confirm('Record this review and lock its contents? This action cannot be undone.'))return;
+  reviews.push(text);
+  $('reviewError').textContent=''; $('review').reset(); $('review').hidden=true;
+  for(const id of ['matchFields','guideFields','pairFields','liveId','copyId'])$(id).disabled=true;
+  $('pairDesk').open=false; $('hardware').open=false;
+  $('bookmark').hidden=true; $('how').hidden=true; $('generate').disabled=true;
+  $('reviewCount').textContent=reviews.length+' of 2 recorded'; drawTimeline();
+  if(reviews.length===1){ $('handoff').hidden=false; $('next').hidden=false; $('next').focus(); }
+  else { $('compare').hidden=false; $('compare').focus(); }
+}
+function reviewText(r){return [r[0]+' · '+r[1],'Observed — '+r[2],'Alternatives and gaps — '+r[3]];}
+function compare(){
+  if(reviews.length!==2||compared)return;
+  compared=true; $('compare').hidden=true; $('compareArea').hidden=false;
+  reviews.forEach(r=>{
+    const section=make('div','','review');
+    reviewText(r).forEach((s,i)=>section.append(make(i?'p':'h3',s)));
+    $('reviews').append(section);
+  });
+  $('decision').focus();
+}
+function printCase(){
+  const paper=$('paper');paper.replaceChildren();
+  const line=s=>paper.append(make('p',s)), title=s=>paper.append(make('h2',s));
+  paper.append(make('h1','MatchCheck / Private referee case'));
+  line('Prepared '+utc(Date.now())+' UTC · '+(value('alias')||'Unassigned'));
+  line(issued?'Referee code '+$('code').textContent+' · issued '+issued+' UTC':'No referee code issued');
+  line('Live ID — '+(shortId('liveId')||'Unavailable')+' · Reopened ID — '+(shortId('copyId')||'Unavailable'));
+  if(value('liveId')||value('copyId'))line($('pair').textContent);
+  line('Rule — '+(value('rule')||'Unspecified')+'\nMatch — '+(value('setup')||'Unspecified'));
+  line('Scope — '+(value('scope')||'Unspecified')+'\nAlternative and appeal — '+(value('appeal')||'Unspecified'));
+  line('UTC window — '+(value('start')||'?')+' to '+(value('end')||'?')+'\n'+$('windowHint').textContent);
+  if(['secondLive','secondCopy','primaryAt','secondaryAt'].some(id=>value(id))){
+    title('Voluntary second PC comparison');
+    line('Second live ID — '+(shortId('secondLive')||'Unavailable')+' · Reopened ID — '+(shortId('secondCopy')||'Unavailable'));
+    line('Run starts, UTC — '+(value('primaryAt')||'?')+' and '+(value('secondaryAt')||'?')+'\n'+$('pairHint').textContent);
+  }
+  if(value('focus')!=='general')line('Review question — '+$('focus').selectedOptions[0].textContent);
+  if(value('route')||$('role').selectedIndex||$('protection').selectedIndex){
+    line('Voluntary setup statement — '+value('role')+' · Kernel DMA Protection — '+value('protection')+'\nRoute — '+(value('route')||'Unreported')+'\nNo hardware or connection verified.');
+  }
+  title('Deadlines · UTC');
+  deadlines.forEach((d,i)=>line(($('done'+i).checked?'[x] ':'[ ] ')+d+' · '+(value('due'+i)||'Unspecified')));
+  title('Timeline · '+$('counts').textContent);
+  if(!marks.length)line('No bookmarks entered.');
+  marks.forEach(m=>line(markText(m).join('\n')));
+  title('Independent review');
+  if(compared){
+    reviews.forEach(r=>line(reviewText(r).join('\n')));
+    line('Follow-up — '+(value('decision')||'Pending'));
+  }else line('Reviews remain private until comparison. '+reviews.length+' of 2 recorded.');
+  line('Organizer notes only. No identity assurance, automatic finding or sanction.');
+}
+$('generate').onclick=challenge;
+for(const id of ['liveId','copyId','secondLive','secondCopy','primaryAt','secondaryAt'])$(id).oninput=compareId;
+$('focus').onchange=focusGuide; focusGuide();
+compareId();
+$('print').onclick=()=>window.print();
+$('reset').onclick=()=>{if(confirm('Clear the entire case, including hidden reviews?'))location.reload();};
+$('bookmark').onsubmit=addBookmark;
+$('clip').onchange=()=>{
+  const prior=marks.find(m=>m.clip===value('clip').toUpperCase());
+  if(!prior)return;
+  $('origin').value=prior.origin; $('kind').value=prior.kind;
+  $('offset').value=prior.offset??''; $('uncertain').value=prior.uncertainty??'';
+};
+$('review').onsubmit=recordReview;
+$('next').onclick=()=>{
+  $('handoff').hidden=true;$('next').hidden=true;$('review').hidden=false;
+  $('reviewTitle').textContent='Reviewer 2';$('seal').textContent='Hide second review';$('name').focus();
+};
+$('compare').onclick=compare;
+for(const id of ['local','zone'])$(id).oninput=convert;
+for(const id of ['start','end'])$(id).oninput=()=>{windowHelp();drawTimeline();};
+$('deadlines').oninput=tick;
+window.addEventListener('beforeprint',printCase);
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+activate(0); windowHelp(); drawTimeline(); setInterval(tick,1000);
+</script>
+</body>
+</html>
